@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+xcuserdata/
+.DS_Store
+.env*
+/shots/
+/Vendor/
+
+# The owner's private course content (see Package.swift); never in the public repo.
+/Private/

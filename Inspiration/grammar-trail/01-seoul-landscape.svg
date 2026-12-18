@@ -1,0 +1,68 @@
+<svg width="680" viewBox="0 0 680 900" role="img" height="900" xmlns="http://www.w3.org/2000/svg">
+<title>Seoul landscape in travel-poster style</title>
+<desc>Flat layered Seoul: a banded sunset sky with a striped sun, distant mountains, Namsan with N Seoul Tower, a skyline with a tall tapered tower, Gyeongbokgung's palace roof and a bridge on the riverbank, the Han river with a sailboat, and a park with cherry trees in the foreground. In dark mode it becomes night with a moon and lit windows.</desc>
+<style>
+.s1{fill:#EB9F86}.s2{fill:#F1B791}.s3{fill:#F6CFA6}.sun{fill:#FCE6BE}.cl{fill:#F7D6B6}
+.far{fill:#D9A592}.nam{fill:#8E92B4}.twr{fill:#F6E6CC}.twd{fill:#C9B596}
+.sky2{fill:#AEB1CC}.bl{fill:#5E6F96}.bc{fill:#EED8B8}.wl{stroke:#4C5C82}.wc{stroke:#DCC29E}
+.roof{fill:#5E4248}.wall{fill:#F3E3C8}.col{fill:#B8452E}.trees{fill:#45527A}.bridge{fill:#4F5E84}
+.riv{fill:#F2C3A2}.rl{fill:#F9DDBE}.sail{fill:#FBF1E0}.hull{fill:#5E4248}
+.g1{fill:#EFCF9E}.g2{fill:#E6C08A}.g3{fill:#DDB37A}.blos{fill:#F2B6C3}.blos2{fill:#E89AAE}.trunk{fill:#8A6448}
+[data-mode="dark"] .s1{fill:#1B1D3A}[data-mode="dark"] .s2{fill:#25284A}[data-mode="dark"] .s3{fill:#363559}[data-mode="dark"] .sun{fill:#F3E7C9}[data-mode="dark"] .cl{fill:#2E3054}
+[data-mode="dark"] .far{fill:#2F2E52}[data-mode="dark"] .nam{fill:#24274A}[data-mode="dark"] .twr{fill:#D8C6A4}[data-mode="dark"] .twd{fill:#F5B23A}
+[data-mode="dark"] .sky2{fill:#2C2F52}[data-mode="dark"] .bl{fill:#232846}[data-mode="dark"] .bc{fill:#323A5E}[data-mode="dark"] .wl{stroke:#F5B23A}[data-mode="dark"] .wc{stroke:#F7C766}
+[data-mode="dark"] .roof{fill:#191A30}[data-mode="dark"] .wall{fill:#F2C57A}[data-mode="dark"] .col{fill:#7A3428}[data-mode="dark"] .trees{fill:#161830}[data-mode="dark"] .bridge{fill:#1E2140}
+[data-mode="dark"] .riv{fill:#20233F}[data-mode="dark"] .rl{fill:#C99A4A}[data-mode="dark"] .sail{fill:#D8CDB8}[data-mode="dark"] .hull{fill:#14152A}
+[data-mode="dark"] .g1{fill:#2A2338}[data-mode="dark"] .g2{fill:#241E31}[data-mode="dark"] .g3{fill:#1E192A}[data-mode="dark"] .blos{fill:#7E5068}[data-mode="dark"] .blos2{fill:#6A4058}[data-mode="dark"] .trunk{fill:#3A2C2A}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .s1{fill:#1B1D3A}:root:not([data-mode]) .s2{fill:#25284A}:root:not([data-mode]) .s3{fill:#363559}:root:not([data-mode]) .sun{fill:#F3E7C9}:root:not([data-mode]) .cl{fill:#2E3054}:root:not([data-mode]) .far{fill:#2F2E52}:root:not([data-mode]) .nam{fill:#24274A}:root:not([data-mode]) .twr{fill:#D8C6A4}:root:not([data-mode]) .twd{fill:#F5B23A}:root:not([data-mode]) .sky2{fill:#2C2F52}:root:not([data-mode]) .bl{fill:#232846}:root:not([data-mode]) .bc{fill:#323A5E}:root:not([data-mode]) .wl{stroke:#F5B23A}:root:not([data-mode]) .wc{stroke:#F7C766}:root:not([data-mode]) .roof{fill:#191A30}:root:not([data-mode]) .wall{fill:#F2C57A}:root:not([data-mode]) .col{fill:#7A3428}:root:not([data-mode]) .trees{fill:#161830}:root:not([data-mode]) .bridge{fill:#1E2140}:root:not([data-mode]) .riv{fill:#20233F}:root:not([data-mode]) .rl{fill:#C99A4A}:root:not([data-mode]) .sail{fill:#D8CDB8}:root:not([data-mode]) .hull{fill:#14152A}:root:not([data-mode]) .g1{fill:#2A2338}:root:not([data-mode]) .g2{fill:#241E31}:root:not([data-mode]) .g3{fill:#1E192A}:root:not([data-mode]) .blos{fill:#7E5068}:root:not([data-mode]) .blos2{fill:#6A4058}:root:not([data-mode]) .trunk{fill:#3A2C2A}}
+</style>
+<defs><clipPath id="frame"><rect x="0" y="0" width="680" height="900" rx="16" /></clipPath></defs>
+<g clip-path="url(#frame)">
+<rect class="s1" x="0" y="0" width="680" height="240" />
+<rect class="s2" x="0" y="230" width="680" height="170" />
+<rect class="s3" x="0" y="390" width="680" height="200" />
+<circle class="sun" cx="510" cy="170" r="52" />
+<rect class="s1" x="450" y="186" width="120" height="5" /><rect class="s1" x="450" y="199" width="120" height="6" /><rect class="s1" x="450" y="212" width="120" height="8" />
+<rect class="cl" x="60" y="120" width="170" height="14" rx="7" /><rect class="cl" x="110" y="140" width="110" height="10" rx="5" />
+<rect class="cl" x="430" y="300" width="200" height="12" rx="6" /><rect class="cl" x="500" y="318" width="120" height="9" rx="4.5" />
+<path class="far" d="M0 470L70 430L130 452L210 410L300 450L380 418L470 455L560 425L680 460V560H0Z" />
+<path class="nam" d="M0 560V450Q90 400 200 378Q300 396 400 470L420 560Z" />
+<rect class="twd" x="196" y="268" width="8" height="114" />
+<rect class="twr" x="198" y="214" width="4" height="56" />
+<path class="twr" d="M184 290H216L212 304H188Z" />
+<rect class="twd" x="182" y="284" width="36" height="6" rx="2" />
+<rect class="twr" x="190" y="320" width="20" height="5" rx="2" />
+<g class="sky2"><rect x="300" y="470" width="30" height="90" /><rect x="334" y="452" width="26" height="108" /><rect x="420" y="462" width="34" height="98" /><rect x="616" y="456" width="40" height="104" /></g>
+<rect class="bl" x="250" y="470" width="44" height="100" /><rect class="bc" x="250" y="470" width="14" height="100" />
+<rect class="bl" x="362" y="410" width="56" height="160" /><rect class="bc" x="362" y="410" width="18" height="160" />
+<rect class="bl" x="458" y="440" width="48" height="130" /><rect class="bc" x="458" y="440" width="16" height="130" />
+<path class="bl" d="M548 570L560 300Q566 230 570 210Q574 230 580 300L594 570Z" />
+<path class="bc" d="M548 570L560 300Q566 230 570 210V570Z" />
+<rect class="twr" x="569" y="186" width="2" height="26" />
+<rect class="bl" x="604" y="480" width="54" height="90" /><rect class="bc" x="604" y="480" width="16" height="90" />
+<g class="wl" stroke-width="2"><line x1="268" y1="486" x2="290" y2="486" /><line x1="268" y1="502" x2="290" y2="502" /><line x1="268" y1="518" x2="290" y2="518" /><line x1="268" y1="534" x2="290" y2="534" /><line x1="384" y1="428" x2="414" y2="428" /><line x1="384" y1="446" x2="414" y2="446" /><line x1="384" y1="464" x2="414" y2="464" /><line x1="384" y1="482" x2="414" y2="482" /><line x1="384" y1="500" x2="414" y2="500" /><line x1="384" y1="518" x2="414" y2="518" /><line x1="478" y1="458" x2="502" y2="458" /><line x1="478" y1="476" x2="502" y2="476" /><line x1="478" y1="494" x2="502" y2="494" /><line x1="478" y1="512" x2="502" y2="512" /><line x1="624" y1="498" x2="654" y2="498" /><line x1="624" y1="516" x2="654" y2="516" /></g>
+<g class="wc" stroke-width="2"><line x1="562" y1="320" x2="569" y2="320" /><line x1="560" y1="360" x2="569" y2="360" /><line x1="558" y1="400" x2="569" y2="400" /><line x1="556" y1="440" x2="569" y2="440" /><line x1="554" y1="480" x2="569" y2="480" /><line x1="552" y1="520" x2="569" y2="520" /></g>
+<rect class="wall" x="56" y="536" width="150" height="30" />
+<g class="col"><rect x="66" y="540" width="6" height="26" /><rect x="96" y="540" width="6" height="26" /><rect x="126" y="540" width="6" height="26" /><rect x="156" y="540" width="6" height="26" /><rect x="186" y="540" width="6" height="26" /></g>
+<path class="roof" d="M36 540Q131 516 226 540L214 546Q131 530 48 546Z" />
+<rect class="wall" x="88" y="512" width="86" height="14" />
+<path class="roof" d="M70 516Q131 496 192 516L184 522Q131 508 78 522Z" />
+<rect class="bridge" x="0" y="560" width="300" height="8" />
+<g class="bridge"><rect x="40" y="566" width="10" height="20" /><rect x="120" y="566" width="10" height="20" /><rect x="200" y="566" width="10" height="20" /><rect x="280" y="566" width="10" height="20" /></g>
+<path class="trees" d="M240 586Q256 566 276 576Q296 560 320 574Q344 562 366 576Q392 564 414 578Q440 566 462 578Q490 564 516 578Q544 566 570 578Q600 564 626 578Q654 568 680 576V592H240Z" />
+<rect class="riv" x="0" y="586" width="680" height="150" />
+<rect class="rl" x="440" y="606" width="140" height="4" rx="2" /><rect class="rl" x="462" y="622" width="96" height="4" rx="2" /><rect class="rl" x="484" y="638" width="52" height="4" rx="2" />
+<rect class="rl" x="40" y="650" width="160" height="3" rx="1.5" /><rect class="rl" x="90" y="690" width="120" height="3" rx="1.5" /><rect class="rl" x="300" y="704" width="110" height="3" rx="1.5" />
+<path class="sail" d="M336 668L336 616L360 666Z" /><path class="sail" d="M332 668L332 630L316 666Z" />
+<path class="hull" d="M310 670H366L358 678H318Z" />
+<path class="g1" d="M0 724Q170 704 340 720T680 712V900H0Z" />
+<path class="g2" d="M0 790Q120 760 250 786Q330 800 340 900H0Z" />
+<path class="g2" d="M680 770Q560 752 450 780Q370 800 360 900H680Z" />
+<path class="g3" d="M0 860Q90 836 180 856Q240 868 250 900H0Z" />
+<path class="g3" d="M680 846Q590 830 500 852Q440 868 430 900H680Z" />
+<rect class="trunk" x="86" y="764" width="8" height="36" /><circle class="blos" cx="76" cy="756" r="20" /><circle class="blos" cx="104" cy="750" r="22" /><circle class="blos2" cx="90" cy="734" r="18" />
+<rect class="trunk" x="196" y="806" width="7" height="30" /><circle class="blos" cx="188" cy="800" r="17" /><circle class="blos2" cx="210" cy="796" r="18" />
+<rect class="trunk" x="566" y="742" width="8" height="36" /><circle class="blos2" cx="556" cy="734" r="20" /><circle class="blos" cx="584" cy="728" r="22" /><circle class="blos" cx="570" cy="712" r="18" />
+<rect class="trunk" x="476" y="822" width="7" height="30" /><circle class="blos" cx="468" cy="816" r="17" /><circle class="blos2" cx="490" cy="812" r="18" />
+</g>
+</svg>

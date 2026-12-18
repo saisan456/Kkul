@@ -1,0 +1,37 @@
+<svg width="680" viewBox="0 0 680 210" role="img" style="margin-top:12px" height="210" xmlns="http://www.w3.org/2000/svg"><style>
+.s1{fill:#EB9F86}.s2{fill:#F1B791}.s3{fill:#F6CFA6}.sun{fill:#FCE6BE}.cl{fill:#F7D6B6}
+.far{fill:#D9A592}.nam{fill:#8E92B4}.twr{fill:#F6E6CC}.twd{fill:#C9B596}
+.sky2{fill:#AEB1CC}.bl{fill:#5E6F96}.bc{fill:#EED8B8}.wl{stroke:#4C5C82}.wc{stroke:#DCC29E}
+.roof{fill:#5E4248}.wall{fill:#F3E3C8}.col{fill:#B8452E}.trees{fill:#45527A}.bridge{fill:#4F5E84}
+.riv{fill:#F2C3A2}.rl{fill:#F9DDBE}.sail{fill:#FBF1E0}.hull{fill:#5E4248}
+.g1{fill:#EFCF9E}.g2{fill:#E6C08A}.g3{fill:#DDB37A}.blos{fill:#F2B6C3}.blos2{fill:#E89AAE}.trunk{fill:#8A6448}
+.ht{fill:#F7A21B}.hs{fill:#C46F00}.ic{fill:#FFF7E8}.ics{stroke:#FFF7E8}.lt{fill:#EBDCBF}.ls{fill:#CDB590}.li{fill:#C4A97E}
+.sh{fill:#D2AE74}.rt{stroke:#E7CFA2}.bb{fill:#FFF7E8}.bt{fill:#B86A00}.stp{fill:#C24A30}
+[data-mode="dark"] .s1{fill:#1B1D3A}[data-mode="dark"] .s2{fill:#25284A}[data-mode="dark"] .s3{fill:#363559}[data-mode="dark"] .sun{fill:#F3E7C9}[data-mode="dark"] .cl{fill:#2E3054}[data-mode="dark"] .far{fill:#2F2E52}[data-mode="dark"] .nam{fill:#24274A}[data-mode="dark"] .twr{fill:#D8C6A4}[data-mode="dark"] .twd{fill:#F5B23A}[data-mode="dark"] .sky2{fill:#2C2F52}[data-mode="dark"] .bl{fill:#232846}[data-mode="dark"] .bc{fill:#323A5E}[data-mode="dark"] .wl{stroke:#F5B23A}[data-mode="dark"] .wc{stroke:#F7C766}[data-mode="dark"] .roof{fill:#191A30}[data-mode="dark"] .wall{fill:#F2C57A}[data-mode="dark"] .col{fill:#7A3428}[data-mode="dark"] .trees{fill:#161830}[data-mode="dark"] .bridge{fill:#1E2140}[data-mode="dark"] .riv{fill:#20233F}[data-mode="dark"] .rl{fill:#C99A4A}[data-mode="dark"] .sail{fill:#D8CDB8}[data-mode="dark"] .hull{fill:#14152A}[data-mode="dark"] .g1{fill:#2A2338}[data-mode="dark"] .g2{fill:#241E31}[data-mode="dark"] .g3{fill:#1E192A}[data-mode="dark"] .blos{fill:#7E5068}[data-mode="dark"] .blos2{fill:#6A4058}[data-mode="dark"] .trunk{fill:#3A2C2A}[data-mode="dark"] .lt{fill:#463A50}[data-mode="dark"] .ls{fill:#2F2639}[data-mode="dark"] .li{fill:#6E5D78}[data-mode="dark"] .sh{fill:#17121F}[data-mode="dark"] .rt{stroke:#3A3046}[data-mode="dark"] .bb{fill:#2A2338}[data-mode="dark"] .bt{fill:#F5B23A}[data-mode="dark"] .stp{fill:#E0705A}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .s1{fill:#1B1D3A}:root:not([data-mode]) .s2{fill:#25284A}:root:not([data-mode]) .s3{fill:#363559}:root:not([data-mode]) .sun{fill:#F3E7C9}:root:not([data-mode]) .cl{fill:#2E3054}:root:not([data-mode]) .far{fill:#2F2E52}:root:not([data-mode]) .nam{fill:#24274A}:root:not([data-mode]) .twr{fill:#D8C6A4}:root:not([data-mode]) .twd{fill:#F5B23A}:root:not([data-mode]) .sky2{fill:#2C2F52}:root:not([data-mode]) .bl{fill:#232846}:root:not([data-mode]) .bc{fill:#323A5E}:root:not([data-mode]) .wl{stroke:#F5B23A}:root:not([data-mode]) .wc{stroke:#F7C766}:root:not([data-mode]) .roof{fill:#191A30}:root:not([data-mode]) .wall{fill:#F2C57A}:root:not([data-mode]) .col{fill:#7A3428}:root:not([data-mode]) .trees{fill:#161830}:root:not([data-mode]) .bridge{fill:#1E2140}:root:not([data-mode]) .riv{fill:#20233F}:root:not([data-mode]) .rl{fill:#C99A4A}:root:not([data-mode]) .sail{fill:#D8CDB8}:root:not([data-mode]) .hull{fill:#14152A}:root:not([data-mode]) .g1{fill:#2A2338}:root:not([data-mode]) .g2{fill:#241E31}:root:not([data-mode]) .g3{fill:#1E192A}:root:not([data-mode]) .blos{fill:#7E5068}:root:not([data-mode]) .blos2{fill:#6A4058}:root:not([data-mode]) .trunk{fill:#3A2C2A}:root:not([data-mode]) .lt{fill:#463A50}:root:not([data-mode]) .ls{fill:#2F2639}:root:not([data-mode]) .li{fill:#6E5D78}:root:not([data-mode]) .sh{fill:#17121F}:root:not([data-mode]) .rt{stroke:#3A3046}:root:not([data-mode]) .bb{fill:#2A2338}:root:not([data-mode]) .bt{fill:#F5B23A}:root:not([data-mode]) .stp{fill:#E0705A}}
+</style>
+<title>Checkpoint states up close</title>
+<desc>Five honey checkpoints at a larger size: done with a check, current with a progress ring and star, locked in sand color, pressed with the top pushed down onto its base, and the region stamp checkpoint.</desc>
+<ellipse class="sh" cx="74" cy="106" rx="50" ry="36" />
+<ellipse class="hs" cx="68" cy="96" rx="44" ry="37" /><rect class="hs" x="24" y="84" width="88" height="12" /><ellipse class="ht" cx="68" cy="84" rx="44" ry="37" />
+<path class="ics" d="M52 85l11 10 20-18" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse class="sh" cx="210" cy="110" rx="62" ry="46" />
+<ellipse class="rt" cx="204" cy="92" rx="62" ry="53" fill="none" stroke-width="8" />
+<path d="M204 39A62 53 0 0 1 257.7 65.5" stroke="#F7A21B" stroke-width="8" fill="none" stroke-linecap="round" />
+<ellipse class="hs" cx="204" cy="96" rx="44" ry="37" /><rect class="hs" x="160" y="84" width="88" height="12" /><ellipse class="ht" cx="204" cy="84" rx="44" ry="37" />
+<polygon class="ic" transform="translate(204 84) scale(1.3 1.12)" points="0,-15 4.4,-6 14.3,-4.6 7.1,2.3 8.8,12.1 0,7.5 -8.8,12.1 -7.1,2.3 -14.3,-4.6 -4.4,-6" />
+<ellipse class="sh" cx="346" cy="106" rx="50" ry="36" />
+<ellipse class="ls" cx="340" cy="96" rx="44" ry="37" /><rect class="ls" x="296" y="84" width="88" height="12" /><ellipse class="lt" cx="340" cy="84" rx="44" ry="37" />
+<polygon class="li" transform="translate(340 84) scale(1.3 1.12)" points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" />
+<ellipse class="sh" cx="480" cy="104" rx="48" ry="34" />
+<ellipse class="hs" cx="476" cy="98" rx="44" ry="37" /><ellipse class="ht" cx="476" cy="94" rx="44" ry="37" />
+<path class="ics" d="M460 95l11 10 20-18" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<ellipse class="sh" cx="618" cy="106" rx="50" ry="36" />
+<ellipse class="hs" cx="612" cy="96" rx="44" ry="37" /><rect class="hs" x="568" y="84" width="88" height="12" /><ellipse class="ht" cx="612" cy="84" rx="44" ry="37" />
+<g class="ic" transform="translate(612 84) scale(1.2 1.03)"><circle cx="0" cy="-12" r="6" /><rect x="-3.5" y="-8" width="7" height="9" /><rect x="-14" y="0" width="28" height="9" rx="2.5" /><rect x="-16" y="11" width="32" height="3" rx="1.5" /></g>
+<text x="68" y="180" text-anchor="middle" class="ts">Done</text>
+<text x="204" y="180" text-anchor="middle" class="ts">Current</text>
+<text x="340" y="180" text-anchor="middle" class="ts">Locked</text>
+<text x="476" y="180" text-anchor="middle" class="ts">Pressed</text>
+<text x="612" y="180" text-anchor="middle" class="ts">Region stamp, earned</text>
+</svg>

@@ -1,0 +1,306 @@
+<title>Kkul Review Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a board of labeled window mockups, one row per decision (deck list, study screen, answer buttons). */
+:root {
+  --canvas: #F2E0BE; --card: #F9EED8; --hover: #EBD6AE; --hero: #F0CF8E; --hairline: #DCC59D;
+  --frame: #62493A; --frame-track: #4E3B2D; --honey: #F5A014; --honey-deep: #9A5800; --honey-light: #FFCB6B;
+  --ink: #3B2A1E; --fg: #3B2A1E; --fg2: #7A5F49; --on-frame: #F9EED8; --page: #E9D3AA;
+  --again: #D9412B; --hard: #E07A10; --good: #2E9E4A; --easy: #2F7FD6;
+  --lv1: #2E9E4A; --lv2: #E07A10; --lv3: #D9412B;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --kr: "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --canvas: #1F1915; --card: #332822; --hover: #3A2D24; --hero: #43301C; --hairline: #43362C;
+  --frame: #3A2D24; --frame-track: #2A211B; --fg: #F3E6D0; --fg2: #BFA68C; --on-frame: #F3E6D0; --page: #161210;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --canvas: #1F1915; --card: #332822; --hover: #3A2D24; --hero: #43301C; --hairline: #43362C;
+  --frame: #3A2D24; --frame-track: #2A211B; --fg: #F3E6D0; --fg2: #BFA68C; --on-frame: #F3E6D0; --page: #161210;
+  color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--page); color: var(--fg); font-family: var(--sys); font-size: 14px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 40px }
+header h1 { font-size: 28px; margin: 0 0 6px; text-wrap: balance }
+header p { margin: 0; color: var(--fg2); max-width: 70ch }
+.pick { display: inline-flex; gap: 8px; align-items: center; margin-top: 12px; background: var(--honey); color: var(--ink);
+  padding: 6px 12px; border-radius: 999px; font-weight: 600 }
+section h2 { font-size: 18px; margin: 0 0 4px }
+section > p { margin: 0 0 16px; color: var(--fg2); max-width: 75ch }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+@media (max-width: 980px) { .row { grid-template-columns: 1fr } }
+.opt { display: grid; gap: 10px; align-content: start; min-width: 0 }
+.opt-label { display: flex; gap: 8px; align-items: baseline }
+.tag { background: var(--frame); color: var(--on-frame); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; letter-spacing: .04em }
+.opt-label b { font-size: 15px }
+.opt-note { color: var(--fg2); font-size: 13px; margin: 0 }
+
+/* window mock */
+.win { background: var(--frame); border-radius: 12px; padding: 0 8px 8px; box-shadow: 0 10px 30px rgba(40,25,10,.25) }
+.bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px }
+.dots { display: flex; gap: 6px } .dots i { width: 11px; height: 11px; border-radius: 50%; background: #FF5F57 } .dots i:nth-child(2){background:#FEBC2E} .dots i:nth-child(3){background:#28C840}
+.anki { font-size: 11px; color: var(--on-frame); margin-left: 6px; display: flex; gap: 5px; align-items: center }
+.anki::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good) }
+.tabs { margin: 0 auto; display: flex; gap: 2px; background: var(--frame-track); padding: 3px; border-radius: 999px }
+.tabs span { font-size: 11px; color: var(--on-frame); padding: 3px 9px; border-radius: 999px }
+.tabs span.on { background: var(--honey); color: var(--ink); font-weight: 600 }
+.sheet { background: var(--canvas); border-radius: 9px; min-height: 330px; padding: 16px; display: grid; gap: 12px; align-content: start; overflow: hidden }
+
+/* shared bits */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600;
+  background: var(--card); color: var(--fg); border: 1px solid var(--hairline) }
+.btn.pro { background: var(--honey); color: var(--ink); border-color: var(--honey-deep); box-shadow: 0 0 0 3px rgba(245,160,20,.28) }
+.num { font-variant-numeric: tabular-nums; font-weight: 600 }
+.c-new { color: var(--easy) } .c-lrn { color: var(--again) } .c-rev { color: var(--good) }
+.muted { color: var(--fg2) }
+.lv { display: inline-block; font-size: 10px; font-weight: 700; color: #fff; padding: 1px 6px; border-radius: 5px }
+.lv1 { background: var(--lv1) } .lv2 { background: var(--lv2) } .lv3 { background: var(--lv3) }
+.h { font-size: 13px; font-weight: 700 }
+
+/* A1 list */
+.list { background: var(--card); border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden }
+.li { display: grid; grid-template-columns: 1fr 34px 34px 34px; gap: 4px; align-items: center; padding: 7px 10px; border-top: 1px solid var(--hairline); font-size: 12px }
+.li:first-child { border-top: 0 }
+.li.head { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--fg2); background: var(--hover) }
+.li .num, .li.head span:not(:first-child) { text-align: right }
+.li.sel { background: var(--honey); color: var(--ink) } .li.sel .num { color: var(--ink) }
+.li .ind { padding-left: 14px }
+.li .ind2 { padding-left: 28px }
+
+/* A2 tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.tile { background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; padding: 10px; display: grid; gap: 6px }
+.tile.kkul { grid-column: span 2; background: var(--hero); border-color: var(--honey) }
+.tile .nm { font-size: 12px; font-weight: 700 }
+.counts { display: flex; gap: 10px; font-size: 11px }
+.hex { width: 26px; height: 28px; background: var(--honey); clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); display: grid; place-items: center; font-size: 13px }
+
+/* A3 hero */
+.hero { background: var(--hero); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center }
+.hero .big { font-size: 30px; font-weight: 800; line-height: 1 }
+.mini { display: grid; gap: 6px }
+.mrow { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--hairline); border-radius: 8px; padding: 6px 10px; font-size: 12px }
+
+/* B study */
+.prog { height: 6px; background: var(--hairline); border-radius: 999px; overflow: hidden } .prog i { display: block; height: 100%; width: 38%; background: var(--honey) }
+.topline { display: flex; justify-content: space-between; align-items: center; font-size: 11px }
+.study { background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; display: grid; gap: 8px; justify-items: center; text-align: center }
+.kr { font-family: var(--kr); font-size: 40px; font-weight: 700; line-height: 1.1 }
+.kr.s { font-size: 30px }
+.ipa { font-size: 12px; color: var(--fg2) }
+.hr { width: 100%; height: 1px; background: var(--hairline) }
+.mean { font-size: 16px; font-weight: 600 }
+.jp { font-size: 12px; color: var(--fg2) }
+.sent { font-family: var(--kr); font-size: 12px; color: var(--fg) } .sent u { text-decoration-color: var(--honey); text-decoration-thickness: 2px }
+.pic { width: 70px; height: 52px; border-radius: 8px; background:
+  radial-gradient(circle at 35% 45%, #F7C97A 0 22%, transparent 23%), radial-gradient(circle at 62% 40%, #E8A94E 0 18%, transparent 19%), var(--hero); }
+.answers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100% }
+.ans { border-radius: 10px; padding: 6px 4px; font-size: 11px; font-weight: 700; text-align: center; background: var(--card); border: 1px solid var(--hairline) }
+.ans small { display: block; font-weight: 500; color: var(--fg2); font-size: 10px }
+.split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px }
+.side { background: var(--card); border: 1px solid var(--hairline); border-radius: 12px; padding: 10px; display: grid; gap: 6px; align-content: start; font-size: 12px }
+.focus { background: var(--canvas); display: grid; gap: 14px; justify-items: center; text-align: center; padding: 22px 6px }
+.honeycount { display: flex; gap: 6px; justify-content: center }
+.honeycount i { width: 12px; height: 13px; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background: var(--hairline) }
+.honeycount i.f { background: var(--honey) }
+
+/* C buttons */
+.cbox { background: var(--canvas); border-radius: 12px; padding: 16px; display: grid; gap: 10px; border: 6px solid var(--frame) }
+.c1 .ans { background: var(--card) } .c1 .ans.g { background: var(--honey); color: var(--ink); border-color: var(--honey-deep) } .c1 .ans.g small { color: var(--ink) }
+.c2 .ans { color: #fff; border: 0 } .c2 .ans small { color: #fff; opacity: .9 }
+.c2 .a { background: var(--again) } .c2 .hd { background: var(--hard) } .c2 .g { background: var(--good) } .c2 .e { background: var(--easy) }
+.c3 .ans { display: grid; gap: 2px; justify-items: center; padding: 8px 4px }
+.key { font-size: 11px; font-weight: 800; width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--hairline); border-bottom-width: 3px }
+.c3 .ans { border-top: 4px solid } .c3 .a { border-top-color: var(--again) } .c3 .hd { border-top-color: var(--hard) } .c3 .g { border-top-color: var(--good) } .c3 .e { border-top-color: var(--easy) }
+
+.foot { color: var(--fg2); font-size: 13px; border-top: 1px solid var(--hairline); padding-top: 16px; max-width: 80ch }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Review tab · style board</h1>
+    <p>Three decisions for S-041: how decks are listed, what the study screen looks like, and how the answer buttons look. Every option uses Kkul's current surfaces and honey. Cards come from Anki and are answered with Anki's own scheduling.</p>
+    <div class="pick">Pick one per row, e.g. "A2 · B2 · C3"</div>
+  </header>
+
+  <!-- A4 -->
+  <section>
+    <h2>A4 · Picked: today's header over the deck list</h2>
+    <p>A3's big number for Kkul words on top, A1's Anki-style deck list below. Click any deck row to study it instead; Return studies the selected row.</p>
+    <div class="row" style="grid-template-columns:minmax(0,1fr)">
+      <div class="opt" style="max-width:620px">
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="hero"><div><div class="muted" style="font-size:11px">Kkul words due today</div><div class="big num">56</div>
+              <div class="counts" style="margin-top:6px"><span class="c-new num">12 new</span><span class="c-lrn num">3 learning</span><span class="c-rev num">41 due</span></div></div>
+              <span class="btn pro">Study Kkul Words ↩</span></div>
+            <div class="list">
+              <div class="li head"><span>All decks</span><span>New</span><span>Lrn</span><span>Due</span></div>
+              <div class="li"><span>Korean</span><span class="num c-new">20</span><span class="num c-lrn">5</span><span class="num c-rev">96</span></div>
+              <div class="li"><span class="ind">Kkul</span><span class="num c-new">12</span><span class="num c-lrn">3</span><span class="num c-rev">41</span></div>
+              <div class="li sel"><span class="ind2">1 Beginner</span><span class="num">6</span><span class="num">2</span><span class="num">27</span></div>
+              <div class="li"><span class="ind2">2 Intermediate</span><span class="num c-new">5</span><span class="num c-lrn">1</span><span class="num c-rev">12</span></div>
+              <div class="li"><span class="ind2">Grammar</span><span class="num c-new">1</span><span class="num c-lrn">0</span><span class="num c-rev">2</span></div>
+              <div class="li"><span class="ind">Core 2k (example)</span><span class="num c-new">8</span><span class="num c-lrn">2</span><span class="num c-rev">55</span></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end"><span class="btn">Study 1 Beginner</span></div>
+          </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- A -->
+  <section>
+    <h2>A · Choosing what to study</h2>
+    <p>What the Review tab shows before you start. "Kkul words" is Kkul's own deck in Anki (Korean::Kkul).</p>
+    <div class="row">
+      <div class="opt">
+        <div class="opt-label"><span class="tag">A1</span><b>Deck list</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="list">
+              <div class="li head"><span>Deck</span><span>New</span><span>Lrn</span><span>Due</span></div>
+              <div class="li sel"><span>🍯 Kkul words</span><span class="num">12</span><span class="num">3</span><span class="num">41</span></div>
+              <div class="li"><span>Korean</span><span class="num c-new">20</span><span class="num c-lrn">5</span><span class="num c-rev">96</span></div>
+              <div class="li"><span class="ind">Kkul</span><span class="num c-new">12</span><span class="num c-lrn">3</span><span class="num c-rev">41</span></div>
+              <div class="li"><span class="ind2">1 Beginner</span><span class="num c-new">6</span><span class="num c-lrn">2</span><span class="num c-rev">27</span></div>
+              <div class="li"><span class="ind2">2 Intermediate</span><span class="num c-new">5</span><span class="num c-lrn">1</span><span class="num c-rev">12</span></div>
+              <div class="li"><span class="ind">Core 2k (example)</span><span class="num c-new">8</span><span class="num c-lrn">2</span><span class="num c-rev">55</span></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end"><span class="btn pro">Study Kkul words ↩</span></div>
+          </div></div>
+        <p class="opt-note">Like Anki's deck browser, made warm. Subdecks fold; Anki's blue, red and green counts. Fastest to scan.</p>
+      </div>
+
+      <div class="opt">
+        <div class="opt-label"><span class="tag">A2</span><b>Honey tiles</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="tiles">
+              <div class="tile kkul"><div style="display:flex;gap:8px;align-items:center"><div class="hex">🍯</div><span class="nm">Kkul words</span><span class="muted" style="font-size:11px;margin-left:auto">56 cards today</span></div>
+                <div class="counts"><span class="c-new num">12 new</span><span class="c-lrn num">3 learning</span><span class="c-rev num">41 due</span></div>
+                <div><span class="btn pro">Study ↩</span></div></div>
+              <div class="tile"><span class="nm">1 Beginner</span><div class="counts"><span class="c-new num">6</span><span class="c-lrn num">2</span><span class="c-rev num">27</span></div></div>
+              <div class="tile"><span class="nm">2 Intermediate</span><div class="counts"><span class="c-new num">5</span><span class="c-lrn num">1</span><span class="c-rev num">12</span></div></div>
+              <div class="tile"><span class="nm">Grammar</span><div class="counts"><span class="c-new num">1</span><span class="c-lrn num">0</span><span class="c-rev num">2</span></div></div>
+              <div class="tile"><span class="nm">Core 2k (example)</span><div class="counts"><span class="c-new num">8</span><span class="c-lrn num">2</span><span class="c-rev num">55</span></div></div>
+            </div>
+          </div></div>
+        <p class="opt-note">Kkul words as a big hero tile, every other deck as a small tile. Friendlier, takes more room with many decks.</p>
+      </div>
+
+      <div class="opt">
+        <div class="opt-label"><span class="tag">A3</span><b>Today first</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="hero"><div><div class="muted" style="font-size:11px">Kkul words due today</div><div class="big num">56</div>
+              <div class="counts" style="margin-top:6px"><span class="c-new num">12 new</span><span class="c-lrn num">3 learning</span><span class="c-rev num">41 due</span></div></div>
+              <span class="btn pro">Study ↩</span></div>
+            <div class="h">Other decks</div>
+            <div class="mini">
+              <div class="mrow"><span>Korean (all)</span><span class="num">121</span></div>
+              <div class="mrow"><span>Core 2k (example)</span><span class="num">65</span></div>
+              <div class="mrow"><span>Grammar</span><span class="num">3</span></div>
+            </div>
+          </div></div>
+        <p class="opt-note">One big number and one button for your own words; other decks below with their total due. Least to think about.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section>
+    <h2>B · The study screen</h2>
+    <p>Shown with the answer side of a Kkul card. Cards from other note types show Anki's own rendering in the same spot.</p>
+    <div class="row">
+      <div class="opt">
+        <div class="opt-label"><span class="tag">B1</span><b>Anki's card, on cream</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="topline"><span class="muted">Kkul words</span><span><span class="c-new num">11</span> · <span class="c-lrn num">3</span> · <span class="c-rev num">41</span></span></div>
+            <div class="study">
+              <div class="kr">고양이</div><div class="ipa">/ko.jaŋ.i/ 🔊</div>
+              <div class="hr"></div>
+              <div class="mean">cat</div><div class="jp">ねこ【猫】</div>
+              <div class="pic"></div>
+              <div class="sent"><u>고양이</u>가 창가에서 자요.</div>
+            </div>
+            <div class="answers"><div class="ans">Again<small>&lt;1m</small></div><div class="ans">Hard<small>6m</small></div><div class="ans">Good<small>10m</small></div><div class="ans">Easy<small>4d</small></div></div>
+          </div></div>
+        <p class="opt-note">The card as Anki renders it, centered on one sheet, buttons below. Works the same for every deck.</p>
+      </div>
+
+      <div class="opt">
+        <div class="opt-label"><span class="tag">B2</span><b>Card plus word details</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet">
+            <div class="topline"><span class="muted">Kkul words</span><span><span class="c-new num">11</span> · <span class="c-lrn num">3</span> · <span class="c-rev num">41</span></span></div>
+            <div class="split">
+              <div class="study"><div class="kr s">고양이</div><div class="hr"></div><div class="mean">cat</div><div class="jp">ねこ【猫】</div><div class="pic"></div></div>
+              <div class="side">
+                <div><span class="lv lv1">Beginner</span> <span class="muted">Learning</span></div>
+                <div class="muted" style="font-size:11px">From your text</div>
+                <div class="sent"><u>고양이</u>가 창가에서 자요.</div>
+                <div class="muted" style="font-size:11px">Mined Nov 18 · Reviewed 4 times</div>
+                <div class="muted" style="font-size:11px">Also: 고양잇과 · 길고양이</div>
+              </div>
+            </div>
+            <div class="answers"><div class="ans">Again<small>&lt;1m</small></div><div class="ans">Hard<small>6m</small></div><div class="ans">Good<small>10m</small></div><div class="ans">Easy<small>4d</small></div></div>
+          </div></div>
+        <p class="opt-note">After the answer shows, a side card adds what Kkul knows: level, status, the sentence you mined it from. Other decks show the card alone.</p>
+      </div>
+
+      <div class="opt">
+        <div class="opt-label"><span class="tag">B3</span><b>Focus</b></div>
+        <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="anki">Anki</span>
+          <div class="tabs"><span>Mine</span><span>Grammar</span><span class="on">Review</span><span>Stats</span></div></div>
+          <div class="sheet" style="padding:0">
+            <div class="focus">
+              <div class="honeycount"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="kr" style="font-size:52px">고양이</div>
+              <div class="mean" style="font-size:20px">cat</div>
+              <div class="sent"><u>고양이</u>가 창가에서 자요.</div>
+              <div class="answers" style="max-width:300px"><div class="ans">Again<small>&lt;1m</small></div><div class="ans">Hard<small>6m</small></div><div class="ans">Good<small>10m</small></div><div class="ans">Easy<small>4d</small></div></div>
+            </div>
+          </div></div>
+        <p class="opt-note">No card border, the word very large, progress as honeycomb cells filling up. Calm, closest to a reading app.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section>
+    <h2>C · Answer buttons</h2>
+    <p>Keys are the same in every option: Space shows the answer, then 1 to 4. Intervals come from Anki.</p>
+    <div class="row">
+      <div class="opt">
+        <div class="opt-label"><span class="tag">C1</span><b>Honey Good</b></div>
+        <div class="cbox c1"><div class="answers"><div class="ans">Again<small>&lt;1m</small></div><div class="ans">Hard<small>6m</small></div><div class="ans g">Good<small>10m</small></div><div class="ans">Easy<small>4d</small></div></div></div>
+        <p class="opt-note">Cream pills, with Good as the one honey button, because it's the usual answer. Most Kkul-like.</p>
+      </div>
+      <div class="opt">
+        <div class="opt-label"><span class="tag">C2</span><b>Solid colors</b></div>
+        <div class="cbox c2"><div class="answers"><div class="ans a">Again<small>&lt;1m</small></div><div class="ans hd">Hard<small>6m</small></div><div class="ans g">Good<small>10m</small></div><div class="ans e">Easy<small>4d</small></div></div></div>
+        <p class="opt-note">Red, orange, green, blue, like Anki's colored button add-ons. Loudest; easiest to hit without reading.</p>
+      </div>
+      <div class="opt">
+        <div class="opt-label"><span class="tag">C3</span><b>Keycaps</b></div>
+        <div class="cbox c3"><div class="answers">
+          <div class="ans a"><span class="key">1</span>Again<small>&lt;1m</small></div><div class="ans hd"><span class="key">2</span>Hard<small>6m</small></div>
+          <div class="ans g"><span class="key">3</span>Good<small>10m</small></div><div class="ans e"><span class="key">4</span>Easy<small>4d</small></div></div></div>
+        <p class="opt-note">Cream buttons with a colored top edge and the key printed on each. Teaches the shortcuts while staying calm.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Same in every option: ⇧⌘R opens Review; R replays audio; ⌘Z undoes the last answer; when Anki is closed the sheet shows the toolbar's one-line fix. When the queue is empty: a short honey pop and "All done for today", with the next due time from Anki.</p>
+</div>

@@ -1,0 +1,14 @@
+<svg width="340" viewBox="0 0 340 340" role="img" height="340" xmlns="http://www.w3.org/2000/svg"><title>Kkul, trail version</title><defs><clipPath id="kc"><g><path d="M50 19.8C55 20.33 67.05 29.920 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></clipPath>
+</defs><rect width="340" height="340" rx="16" fill="#F6E9D3" /><ellipse cx="174" cy="290" rx="88" ry="16" fill="#E2CDA8" /><g transform="translate(20 10) scale(3)"><g>
+<g transform="rotate(-20 34 83.4)"><ellipse cx="34" cy="83.4" rx="8.4" ry="5.4" fill="#DB8300" /><ellipse cx="33.2" cy="84.2" rx="5.8" ry="2.9" fill="#F5A014" /></g>
+<g transform="rotate(20 66 83.8)"><ellipse cx="66" cy="83.8" rx="9" ry="5.8" fill="#DB8300" /><ellipse cx="65.2" cy="84.6" rx="6.2" ry="3.1" fill="#F5A014" /></g>
+<g fill="#DB8300"><path d="M50 19.8C55 20.33 67.05 29.920 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g><g clip-path="url(#kc)"><g transform="translate(-5 -3)" fill="#F5A014"><path d="M50 19.8C55 20.33 67.05 29.920 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></g>
+<path d="M38 33C44 26 54 25 58 29.5C52 29.5 44 33 40 40Z" fill="#FFC247" />
+<ellipse cx="30.5" cy="72.5" rx="3.9" ry="2.5" fill="#FF8A5C" /><ellipse cx="64.5" cy="72.5" rx="4.8" ry="2.7" fill="#FF8A5C" />
+<ellipse cx="38" cy="64.5" rx="3.1" ry="3.6" fill="#3B2A1E" /><ellipse cx="57.5" cy="64.5" rx="3.4" ry="3.7" fill="#3B2A1E" />
+<path d="M43.7 73.5Q47.5 76.9 51.3 73.5" fill="none" stroke="#3B2A1E" stroke-width="2.6" stroke-linecap="round" />
+</g>
+</g></svg>

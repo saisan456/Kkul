@@ -1,0 +1,66 @@
+<svg width="680" viewBox="0 0 680 230" role="img" style="margin-top:12px" height="230" xmlns="http://www.w3.org/2000/svg"><style>
+.s1{fill:#EB9F86}.s2{fill:#F1B791}.s3{fill:#F6CFA6}.sun{fill:#FCE6BE}.cl{fill:#F7D6B6}
+.far{fill:#D9A592}.nam{fill:#8E92B4}.twr{fill:#F6E6CC}.twd{fill:#C9B596}
+.sky2{fill:#AEB1CC}.bl{fill:#5E6F96}.bc{fill:#EED8B8}.wl{stroke:#4C5C82}.wc{stroke:#DCC29E}
+.roof{fill:#5E4248}.wall{fill:#F3E3C8}.col{fill:#B8452E}.trees{fill:#45527A}.bridge{fill:#4F5E84}
+.riv{fill:#F2C3A2}.rl{fill:#F9DDBE}.sail{fill:#FBF1E0}.hull{fill:#5E4248}
+.g1{fill:#EFCF9E}.g2{fill:#E6C08A}.g3{fill:#DDB37A}.blos{fill:#F2B6C3}.blos2{fill:#E89AAE}.trunk{fill:#8A6448}
+.ht{fill:#F7A21B}.hs{fill:#C46F00}.ic{fill:#FFF7E8}.ics{stroke:#FFF7E8}.lt{fill:#EBDCBF}.ls{fill:#CDB590}.li{fill:#C4A97E}
+.sh{fill:#D2AE74}.rt{stroke:#E7CFA2}.bb{fill:#FFF7E8}.bt{fill:#B86A00}.th{font:600 14px -apple-system,system-ui,sans-serif}
+.kt{fill:#7A5236}.ks{fill:#573A25}.wt{fill:#B8ADA3}.ws{fill:#8F857C}.vt{fill:#5E6F96}.vs{fill:#45527A}
+.ts{fill:#7A5E48;font:400 13px -apple-system,system-ui,sans-serif}.bgc{fill:#EFD3A4}
+[data-mode="dark"] .s1{fill:#1B1D3A}[data-mode="dark"] .s2{fill:#25284A}[data-mode="dark"] .s3{fill:#363559}[data-mode="dark"] .sun{fill:#F3E7C9}[data-mode="dark"] .cl{fill:#2E3054}[data-mode="dark"] .far{fill:#2F2E52}[data-mode="dark"] .nam{fill:#24274A}[data-mode="dark"] .twr{fill:#D8C6A4}[data-mode="dark"] .twd{fill:#F5B23A}[data-mode="dark"] .sky2{fill:#2C2F52}[data-mode="dark"] .bl{fill:#232846}[data-mode="dark"] .bc{fill:#323A5E}[data-mode="dark"] .wl{stroke:#F5B23A}[data-mode="dark"] .wc{stroke:#F7C766}[data-mode="dark"] .roof{fill:#191A30}[data-mode="dark"] .wall{fill:#F2C57A}[data-mode="dark"] .col{fill:#7A3428}[data-mode="dark"] .trees{fill:#161830}[data-mode="dark"] .bridge{fill:#1E2140}[data-mode="dark"] .riv{fill:#20233F}[data-mode="dark"] .rl{fill:#C99A4A}[data-mode="dark"] .sail{fill:#D8CDB8}[data-mode="dark"] .hull{fill:#14152A}[data-mode="dark"] .g1{fill:#2A2338}[data-mode="dark"] .g2{fill:#241E31}[data-mode="dark"] .g3{fill:#1E192A}[data-mode="dark"] .blos{fill:#7E5068}[data-mode="dark"] .blos2{fill:#6A4058}[data-mode="dark"] .trunk{fill:#3A2C2A}[data-mode="dark"] .lt{fill:#463A50}[data-mode="dark"] .ls{fill:#2F2639}[data-mode="dark"] .li{fill:#6E5D78}[data-mode="dark"] .sh{fill:#17121F}[data-mode="dark"] .rt{stroke:#3A3046}[data-mode="dark"] .bb{fill:#2A2338}[data-mode="dark"] .bt{fill:#F5B23A}[data-mode="dark"] .kt{fill:#8A6040}[data-mode="dark"] .ks{fill:#5E3F2A}[data-mode="dark"] .wt{fill:#6B625C}[data-mode="dark"] .ws{fill:#4A433F}[data-mode="dark"] .vt{fill:#3A4670}[data-mode="dark"] .vs{fill:#2A3355}[data-mode="dark"] .ts{fill:#BFAE9E}[data-mode="dark"] .bgc{fill:#2A2338}
+@media (prefers-color-scheme:dark){:root:not([data-mode]) .s1{fill:#1B1D3A}:root:not([data-mode]) .s2{fill:#25284A}:root:not([data-mode]) .s3{fill:#363559}:root:not([data-mode]) .sun{fill:#F3E7C9}:root:not([data-mode]) .cl{fill:#2E3054}:root:not([data-mode]) .far{fill:#2F2E52}:root:not([data-mode]) .nam{fill:#24274A}:root:not([data-mode]) .twr{fill:#D8C6A4}:root:not([data-mode]) .twd{fill:#F5B23A}:root:not([data-mode]) .sky2{fill:#2C2F52}:root:not([data-mode]) .bl{fill:#232846}:root:not([data-mode]) .bc{fill:#323A5E}:root:not([data-mode]) .wl{stroke:#F5B23A}:root:not([data-mode]) .wc{stroke:#F7C766}:root:not([data-mode]) .roof{fill:#191A30}:root:not([data-mode]) .wall{fill:#F2C57A}:root:not([data-mode]) .col{fill:#7A3428}:root:not([data-mode]) .trees{fill:#161830}:root:not([data-mode]) .bridge{fill:#1E2140}:root:not([data-mode]) .riv{fill:#20233F}:root:not([data-mode]) .rl{fill:#C99A4A}:root:not([data-mode]) .sail{fill:#D8CDB8}:root:not([data-mode]) .hull{fill:#14152A}:root:not([data-mode]) .g1{fill:#2A2338}:root:not([data-mode]) .g2{fill:#241E31}:root:not([data-mode]) .g3{fill:#1E192A}:root:not([data-mode]) .blos{fill:#7E5068}:root:not([data-mode]) .blos2{fill:#6A4058}:root:not([data-mode]) .trunk{fill:#3A2C2A}:root:not([data-mode]) .lt{fill:#463A50}:root:not([data-mode]) .ls{fill:#2F2639}:root:not([data-mode]) .li{fill:#6E5D78}:root:not([data-mode]) .sh{fill:#17121F}:root:not([data-mode]) .rt{stroke:#3A3046}:root:not([data-mode]) .bb{fill:#2A2338}:root:not([data-mode]) .bt{fill:#F5B23A}:root:not([data-mode]) .kt{fill:#8A6040}:root:not([data-mode]) .ks{fill:#5E3F2A}:root:not([data-mode]) .wt{fill:#6B625C}:root:not([data-mode]) .ws{fill:#4A433F}:root:not([data-mode]) .vt{fill:#3A4670}:root:not([data-mode]) .vs{fill:#2A3355}:root:not([data-mode]) .ts{fill:#BFAE9E}:root:not([data-mode]) .bgc{fill:#2A2338}}
+</style>
+<title>Colors for the checkpoint under Kkul</title>
+<desc>Three pressed checkpoints with Kkul on top, in warm brown, warm stone grey and river slate.</desc>
+<defs><clipPath id="kc"><g><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></clipPath>
+<clipPath id="t1"><ellipse cx="113" cy="112" rx="44" ry="37" /></clipPath>
+<clipPath id="t2"><ellipse cx="340" cy="112" rx="44" ry="37" /></clipPath>
+<clipPath id="t3"><ellipse cx="567" cy="112" rx="44" ry="37" /></clipPath>
+</defs>
+<rect class="bgc" x="0" y="0" width="680" height="230" rx="16" />
+<ellipse class="sh" cx="118" cy="126" rx="50" ry="36" /><ellipse class="ks" cx="113" cy="116" rx="44" ry="37" /><ellipse class="kt" cx="113" cy="112" rx="44" ry="37" />
+<ellipse cx="117" cy="117" rx="32" ry="26" fill="#2E1D10" opacity=".35" clip-path="url(#t1)" />
+<g transform="translate(55 16) scale(1.16)"><g>
+<g transform="rotate(-20 34 83.4)"><ellipse cx="34" cy="83.4" rx="8.4" ry="5.4" fill="#DB8300" /><ellipse cx="33.2" cy="84.2" rx="5.8" ry="2.9" fill="#F5A014" /></g>
+<g transform="rotate(20 66 83.8)"><ellipse cx="66" cy="83.8" rx="9" ry="5.8" fill="#DB8300" /><ellipse cx="65.2" cy="84.6" rx="6.2" ry="3.1" fill="#F5A014" /></g>
+<g fill="#DB8300"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g><g clip-path="url(#kc)"><g transform="translate(-5 -3)" fill="#F5A014"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></g>
+<path d="M38 33C44 26 54 25 58 29.5C52 29.5 44 33 40 40Z" fill="#FFC247" />
+<ellipse cx="30.5" cy="72.5" rx="3.9" ry="2.5" fill="#FF8A5C" /><ellipse cx="64.5" cy="72.5" rx="4.8" ry="2.7" fill="#FF8A5C" />
+<ellipse cx="38" cy="64.5" rx="3.1" ry="3.6" fill="#3B2A1E" /><ellipse cx="57.5" cy="64.5" rx="3.4" ry="3.7" fill="#3B2A1E" />
+<path d="M43.7 73.5Q47.5 76.9 51.3 73.5" fill="none" stroke="#3B2A1E" stroke-width="2.6" stroke-linecap="round" />
+</g>
+</g><ellipse class="sh" cx="345" cy="126" rx="50" ry="36" /><ellipse class="ws" cx="340" cy="116" rx="44" ry="37" /><ellipse class="wt" cx="340" cy="112" rx="44" ry="37" />
+<ellipse cx="344" cy="117" rx="32" ry="26" fill="#2E1D10" opacity=".25" clip-path="url(#t2)" />
+<g transform="translate(282 16) scale(1.16)"><g>
+<g transform="rotate(-20 34 83.4)"><ellipse cx="34" cy="83.4" rx="8.4" ry="5.4" fill="#DB8300" /><ellipse cx="33.2" cy="84.2" rx="5.8" ry="2.9" fill="#F5A014" /></g>
+<g transform="rotate(20 66 83.8)"><ellipse cx="66" cy="83.8" rx="9" ry="5.8" fill="#DB8300" /><ellipse cx="65.2" cy="84.6" rx="6.2" ry="3.1" fill="#F5A014" /></g>
+<g fill="#DB8300"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g><g clip-path="url(#kc)"><g transform="translate(-5 -3)" fill="#F5A014"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></g>
+<path d="M38 33C44 26 54 25 58 29.5C52 29.5 44 33 40 40Z" fill="#FFC247" />
+<ellipse cx="30.5" cy="72.5" rx="3.9" ry="2.5" fill="#FF8A5C" /><ellipse cx="64.5" cy="72.5" rx="4.8" ry="2.7" fill="#FF8A5C" />
+<ellipse cx="38" cy="64.5" rx="3.1" ry="3.6" fill="#3B2A1E" /><ellipse cx="57.5" cy="64.5" rx="3.4" ry="3.7" fill="#3B2A1E" />
+<path d="M43.7 73.5Q47.5 76.9 51.3 73.5" fill="none" stroke="#3B2A1E" stroke-width="2.6" stroke-linecap="round" />
+</g>
+</g><ellipse class="sh" cx="572" cy="126" rx="50" ry="36" /><ellipse class="vs" cx="567" cy="116" rx="44" ry="37" /><ellipse class="vt" cx="567" cy="112" rx="44" ry="37" />
+<ellipse cx="571" cy="117" rx="32" ry="26" fill="#1A1F33" opacity=".35" clip-path="url(#t3)" />
+<g transform="translate(509 16) scale(1.16)"><g>
+<g transform="rotate(-20 34 83.4)"><ellipse cx="34" cy="83.4" rx="8.4" ry="5.4" fill="#DB8300" /><ellipse cx="33.2" cy="84.2" rx="5.8" ry="2.9" fill="#F5A014" /></g>
+<g transform="rotate(20 66 83.8)"><ellipse cx="66" cy="83.8" rx="9" ry="5.8" fill="#DB8300" /><ellipse cx="65.2" cy="84.6" rx="6.2" ry="3.1" fill="#F5A014" /></g>
+<g fill="#DB8300"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g><g clip-path="url(#kc)"><g transform="translate(-5 -3)" fill="#F5A014"><path d="M50 19.8C55 20.33 67.05 29.92 75.42 42.29C79.6 48.48 81 49.36 81 55A31 31 0 0 1 19 55C19 49.36 20.4 48.48 24.58 42.29C32.95 29.92 45 20.33 50 19.8Z" />
+</g></g>
+<path d="M38 33C44 26 54 25 58 29.5C52 29.5 44 33 40 40Z" fill="#FFC247" />
+<ellipse cx="30.5" cy="72.5" rx="3.9" ry="2.5" fill="#FF8A5C" /><ellipse cx="64.5" cy="72.5" rx="4.8" ry="2.7" fill="#FF8A5C" />
+<ellipse cx="38" cy="64.5" rx="3.1" ry="3.6" fill="#3B2A1E" /><ellipse cx="57.5" cy="64.5" rx="3.4" ry="3.7" fill="#3B2A1E" />
+<path d="M43.7 73.5Q47.5 76.9 51.3 73.5" fill="none" stroke="#3B2A1E" stroke-width="2.6" stroke-linecap="round" />
+</g>
+</g><text class="ts" x="113" y="200" text-anchor="middle">Warm brown (in the trail)</text>
+<text class="ts" x="340" y="200" text-anchor="middle">Warm stone grey</text>
+<text class="ts" x="567" y="200" text-anchor="middle">River slate</text>
+</svg>

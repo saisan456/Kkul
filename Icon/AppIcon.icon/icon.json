@@ -1,0 +1,68 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:0.30588,0.23137,0.17647,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "solid": "srgb:0.16471,0.12941,0.10588,1.00000"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "character",
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "face.svg",
+          "name": "face"
+        },
+        {
+          "glass": true,
+          "image-name": "drop.svg",
+          "name": "drop"
+        },
+        {
+          "glass": true,
+          "image-name": "puddle.svg",
+          "name": "puddle"
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "honeycomb",
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "comb.svg",
+          "name": "honeycomb"
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
