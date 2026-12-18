@@ -4,6 +4,19 @@
 
 **[Download Kkul for Mac](https://github.com/saisan456/Kkul/releases/latest)** (free, macOS 26 or later). The first time you open it, macOS asks you to allow it: see [Install](#install).
 
+<p align="center"><img src="docs/screenshots/05-hover-lookup-in-textedit.png" alt="Hold Shift over a Korean word in any app: Kkul shows its meaning, level and pronunciation, and adds it to Anki with one key" width="85%"></p>
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-mine-words-dark.png"><img src="docs/screenshots/01-mine-words-light.png" alt="Mine: paste a text and Kkul lists every word you don't have in Anki yet, by level" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/07-grammar-trail-dark.png"><img src="docs/screenshots/07-grammar-trail-light.png" alt="Grammar: checkpoints along a trail through Korea, starting in Seoul" width="49%"></picture>
+</p>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/12-review-answer-dark.png"><img src="docs/screenshots/12-review-answer-light.png" alt="Review: study your Anki cards inside Kkul" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/15-stats-honeycomb-dark.png"><img src="docs/screenshots/15-stats-honeycomb-light.png" alt="Stats: words in Anki, streaks, grammar known and a honeycomb of your activity" width="49%"></picture>
+</p>
+
+**[Watch a 40-second tour](docs/screenshots/00-kkul-tour.mp4)**: mining a text, the grammar trail, review and stats.
+
 ## What you need
 
 - macOS 26 or later, on Apple Silicon or Intel.
