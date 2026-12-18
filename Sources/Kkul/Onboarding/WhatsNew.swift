@@ -4,22 +4,11 @@ import SwiftUI
 /// What's New: after an update, the drop shows what changed, once (Help > What's New in Kkul
 /// shows it again). Bump `edition` with each set of changes worth telling.
 enum WhatsNew {
-    static let edition = 2
+    static let edition = 3
 
-    static let items: [(symbol: String, title: String, detail: String)] = {
-        var items: [(symbol: String, title: String, detail: String)] = [
-            ("text.magnifyingglass", "Hover lookup", "Hold Shift over Korean in any app and the honey drop shows the word. Turn it on in Words › Turn On Hover Lookup (⌥⌘L)."),
-            ("sparkles.rectangle.stack", "Kiwi, a smarter reader", "Reads the whole sentence, so irregular verbs and missing spaces come out right. Pick it in Settings › Dictionaries."),
-            ("chart.bar", "Stats (⇧⌘S)", "Your year as a honeycomb, your streaks, how much everyday Korean you've added, and milestones."),
-            ("sparkles", "Kkul Tour", "A short welcome tour with the honey drop. Replay it any time from Help › Kkul Tour."),
-            ("rectangle.stack", "Choose where cards go", "Any deck, an optional Kkul folder, and level decks on or off, in Settings › Anki."),
-            ("character.bubble.ja", "Japanese on cards", "Turn the Japanese meaning on or off in Settings › Cards."),
-        ]
-        #if PRIVATE_COURSE
-        items.insert(("text.book.closed", "Pick your grammar courses", "Show only the official list, or \(CourseNames.shortName)'s course too, in Settings › Grammar."), at: items.count - 1)
-        #endif
-        return items
-    }()
+    static let items: [(symbol: String, title: String, detail: String)] = [
+        ("arrow.down.circle", "Download dictionaries", "Get free Korean dictionaries inside Kkul: English and Japanese meanings, word levels, pronunciation and how common each word is. File › Download Dictionaries… (⇧⌘D), or Settings › Dictionaries. Your own imports work as before."),
+    ]
 }
 
 struct WhatsNewSheet: View {
