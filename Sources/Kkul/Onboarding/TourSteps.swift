@@ -388,14 +388,16 @@ private struct TourJapanese: View {
 
 private struct TourDictionaries: View {
     @Environment(AppModel.self) private var model
+    @State private var showsDownloads = false
 
     private var library: DictionaryLibrary { model.library }
     private var tour: Tour { model.tour }
-    private var found: [FoundDictionary] { tour.found ?? [] }
+    private var found: [FoundDictionary] { model.previewsNoDictionaries ? [] : tour.found ?? [] }
+    private var dictionaries: [DictionaryInfo] { model.previewsNoDictionaries ? [] : library.dictionaries }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.md) {
-            StepTitle(title: "Your dictionaries", detail: "Kkul looks words up in Yomichan or Yomitan dictionaries (.zip). You need at least one Korean–English dictionary.")
+            StepTitle(title: "Your dictionaries", detail: "Kkul looks words up in Yomichan or Yomitan dictionaries (.zip). You need at least one Korean–English dictionary: download one, or import your own.")
             if tour.readsJapanese == true, !model.hasJapaneseDictionary, !found.contains(where: { $0.guess.japanese }) {
                 japaneseNote
             }
@@ -406,18 +408,26 @@ private struct TourDictionaries: View {
             } else if !found.isEmpty {
                 foundList
             }
-            if !library.dictionaries.isEmpty {
+            if !dictionaries.isEmpty {
                 importedList
             }
-            if found.isEmpty && library.dictionaries.isEmpty && library.jobs.isEmpty {
-                dropZone
+            if found.isEmpty && dictionaries.isEmpty && library.jobs.isEmpty {
+                HStack(alignment: .top, spacing: Space.md) {
+                    downloadCard
+                    dropZone
+                }
                 kinds
             } else if library.jobs.isEmpty {
-                Button("Add Other Dictionaries…") { library.chooseAndImport() }
-                    .help("Choose more dictionary files (.zip)")
+                HStack(spacing: Space.sm) {
+                    Button("Download Dictionaries…") { showsDownloads = true }
+                        .help("Download free dictionaries from Kkul's selection")
+                    Button("Add Other Dictionaries…") { library.chooseAndImport() }
+                        .help("Choose more dictionary files (.zip)")
+                }
             }
         }
         .task { await model.scanYomichanFolder() }
+        .sheet(isPresented: $showsDownloads) { DownloadDictionariesSheet() }
         .onChange(of: library.dictionaries.count) { tour.cheer += 1 }
     }
 
@@ -543,16 +553,39 @@ private struct TourDictionaries: View {
         }
     }
 
+    /// The first of the two ways in: Kkul's selection of free dictionaries.
+    private var downloadCard: some View {
+        VStack(spacing: Space.sm) {
+            Image(systemName: "arrow.down.circle.fill")
+                .font(.title)
+                .foregroundStyle(Palette.accentText)
+            Text("Download free dictionaries").font(.headline)
+            Text("English, Japanese, frequency, pronunciation")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button("Choose Dictionaries…") { showsDownloads = true }
+                .buttonStyle(.honeyProminent)
+                .help("Pick from Kkul's selection of open dictionaries")
+        }
+        .padding(Space.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Surface.hero, in: .rounded(Radius.md))
+    }
+
+    /// The second: dictionaries the person already has.
     private var dropZone: some View {
         VStack(spacing: Space.sm) {
             DropletShape().fill(Palette.accent).frame(width: Space.lg, height: Space.lg + Space.xs)
-            Text("Drop dictionary files here").font(.headline)
-            Text("or").foregroundStyle(.secondary)
+            Text("Import your own").font(.headline)
+            Text("Drop .zip files here, or")
+                .font(.callout)
+                .foregroundStyle(.secondary)
             Button("Choose Files…") { library.chooseAndImport() }
-                .buttonStyle(.honeyProminent)
+                .help("Choose Yomichan dictionary files (.zip)")
         }
         .padding(Space.xl)
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             RoundedRectangle.rounded(Radius.md).strokeBorder(Surface.hairline, style: StrokeStyle(lineWidth: 2, dash: [Space.sm, Space.xs]))
         }

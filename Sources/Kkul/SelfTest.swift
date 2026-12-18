@@ -1,4 +1,5 @@
 import AppKit
+import CryptoKit
 import SwiftData
 import KkulKit
 
@@ -84,6 +85,8 @@ enum SelfTest {
                     library.jobs.removeAll()
                     if let third = library.dictionaries.first(where: { $0.title == "Sample 3" }) { library.remove(third) }
                 }
+
+                await downloadChecks(model)
 
                 // S-003: Find Words reads the draft and saves a session grouped by level.
                 model.draft = "학교에서 친구랑 밥을 먹었어요."
@@ -911,6 +914,44 @@ enum SelfTest {
     }
 
     /// A two-word Yomichan zip in /tmp, made with /usr/bin/zip.
+    /// Download Dictionaries: a file from Kkul's selection is checked against its checksum and added,
+    /// a file that doesn't match is thrown away. From a folder in /tmp, never the network.
+    private static func downloadChecks(_ model: AppModel) async {
+        let library = model.library
+        let downloads = model.downloads
+        check("Kkul's selection offers an English dictionary, ticked",
+              DictionaryCatalog.items.contains { $0.kind == .translations && !$0.japanese && $0.isRecommended })
+        check("every dictionary in the selection has a checksum and a license",
+              DictionaryCatalog.items.allSatisfy { $0.sha256.count == 64 && !$0.license.isEmpty && $0.bytes > 0 })
+        guard let zip = makeSampleZip(name: "download", title: "Download Sample"),
+              let data = try? Data(contentsOf: zip) else {
+            check("a sample download can be made", false)
+            return
+        }
+        let folder = zip.deletingLastPathComponent()
+        let sha = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        func item(_ sha256: String) -> DictionaryCatalog.Item {
+            DictionaryCatalog.Item(title: "Download Sample", file: zip.lastPathComponent, kind: .translations, japanese: false,
+                                   purpose: "", source: "Kkul", license: "none", bytes: data.count, sha256: sha256, isRecommended: true)
+        }
+        downloads.sourceFolder = folder
+        defer { downloads.sourceFolder = nil }
+
+        downloads.download([item(String(repeating: "0", count: 64))])
+        await downloads.finish()
+        check("a download that doesn't match its checksum is thrown away",
+              downloads.state(of: item(sha)) == .failed(DictionaryDownloads.DownloadError.checksum.localizedDescription)
+                && !library.dictionaries.contains { $0.title == "Download Sample" },
+              "\(String(describing: downloads.state(of: item(sha))))")
+
+        downloads.download([item(sha)])
+        await downloads.finish()
+        for _ in 0..<100 where !library.jobs.isEmpty { try? await Task.sleep(for: .seconds(0.1)) }
+        check("a downloaded dictionary is checked and added", downloads.isAdded(item(sha)) && downloads.state(of: item(sha)) == nil,
+              "\(library.jobs.map { $0.error ?? "running" })")
+        if let added = library.dictionaries.first(where: { $0.title == "Download Sample" }) { library.remove(added) }
+    }
+
     private static func makeSampleZip(
         name: String = "sample", title: String = "Sample",
         terms: String = #"[["먹다","","동사 초급","",0,["먹다","eat"],1,"초급"],["학교","","명사 초급","",0,["school"],2,"초급"]]"#

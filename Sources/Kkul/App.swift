@@ -70,6 +70,8 @@ struct KkulApp: App {
                     .keyboardShortcut("o")
                 Button("Import Dictionary…") { model.library.chooseAndImport() }
                     .keyboardShortcut("i", modifiers: [.command, .shift])
+                Button("Download Dictionaries…") { model.showDownloads() }
+                    .keyboardShortcut("d", modifiers: [.command, .shift])
             }
             CommandMenu("Words") {
                 Button("Find Words") { model.findWords() }

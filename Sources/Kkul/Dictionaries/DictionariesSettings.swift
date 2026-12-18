@@ -9,6 +9,7 @@ struct DictionariesSettings: View {
     @State private var selection: Int64?
     @State private var removing: DictionaryInfo?
     @State private var isDropTarget = false
+    @State private var showsDownloads = false
 
     private var library: DictionaryLibrary { model.library }
 
@@ -24,12 +25,15 @@ struct DictionariesSettings: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()
+                Button("Download…", systemImage: "arrow.down.circle") { showsDownloads = true }
+                    .help("Download free dictionaries from Kkul's selection (⇧⌘D)")
                 Button("Import…", systemImage: "plus") { library.chooseAndImport() }
                     .help("Import a Yomichan dictionary .zip (⇧⌘I)")
             }
             .padding(.horizontal, Space.lg)
             .padding(.vertical, Space.md)
         }
+        .sheet(isPresented: $showsDownloads) { DownloadDictionariesSheet() }
     }
 
     private var list: some View {
@@ -58,12 +62,13 @@ struct DictionariesSettings: View {
                 ContentUnavailableView {
                     Label("No Dictionaries", systemImage: DictionariesSettings.symbol)
                 } description: {
-                    Text("Add the Yomichan dictionaries Kkul uses to look up words: KRDICT for English, KRDICT JP for Japanese, CC100 for frequency, 발음 for pronunciation.")
+                    Text("Kkul looks words up in Yomichan or Yomitan dictionaries. Download free ones from Kkul's selection, or import your own.")
                 } actions: {
-                    Button("Import from Yomichan Folder") { library.importYomichanFolder() }
+                    Button("Download Dictionaries…") { showsDownloads = true }
                         .buttonStyle(.honeyProminent)
-                        .help("Import every Yomichan dictionary in Documents > Yomichan > Yomichan Dictionaries > Korean")
+                        .help("Choose from free dictionaries: English, Japanese, frequency, pronunciation")
                     Button("Import Dictionary…") { library.chooseAndImport() }
+                        .help("Import Yomichan dictionary .zip files you have")
                 }
             }
         }

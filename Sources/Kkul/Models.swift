@@ -338,6 +338,8 @@ private enum UIMemory {
 final class AppModel {
     let container: ModelContainer
     let library = DictionaryLibrary(url: Store.dictionaryURL)
+    /// Downloads from Kkul's selection of dictionaries (⇧⌘D).
+    let downloads: DictionaryDownloads
     let anki = AnkiLink()
     /// The Review tab: Anki's decks and studying them (S-041).
     let review = ReviewModel()
@@ -459,8 +461,18 @@ final class AppModel {
         didSet { UIMemory.set(whatsNewSeen, "whatsNew.seen") }
     }
     var showsWhatsNew = false
+    /// Download Dictionaries, from the File menu (Settings and the tour open their own).
+    var showsDownloads = false
+
+    /// File › Download Dictionaries… (⇧⌘D): the sheet, on the main window.
+    func showDownloads() {
+        showsDownloads = true
+        Background.showMainWindow(self, open: nil)
+    }
     /// Snapshot runs only: show the first-visit tips.
     var previewsTips = false
+    /// Snapshot runs only: the tour's Dictionaries step as someone with none sees it.
+    var previewsNoDictionaries = false
     /// Snapshot runs only: show the hover popup in the window.
     var previewsLookup = false
     /// Snapshot runs only: show the menu bar drop's panel in the window.
@@ -552,6 +564,7 @@ final class AppModel {
 
     init(container: ModelContainer) {
         self.container = container
+        downloads = DictionaryDownloads(library: library)
         review.app = self
         // The text open at last quit may have been deleted since: start on the editor.
         if currentSessionID != nil, currentSession == nil { currentSessionID = nil }

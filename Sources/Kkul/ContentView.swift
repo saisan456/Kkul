@@ -59,6 +59,9 @@ struct ContentView: View {
         .sheet(isPresented: $model.showsWhatsNew) {
             WhatsNewSheet()
         }
+        .sheet(isPresented: $model.showsDownloads) {
+            DownloadDictionariesSheet()
+        }
         .overlay {
             if model.previewsLookup { LookupPopup(lookup: model.lookup) }
             if model.previewsMenuBar {

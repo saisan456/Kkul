@@ -8,7 +8,7 @@
 
 - macOS 26 or later, on Apple Silicon or Intel.
 - [Anki](https://apps.ankiweb.net) with the AnkiConnect add-on (code `2055492159`), open while you add cards.
-- Korean dictionaries in Yomichan/Yomitan format (for example KRDICT), imported in Settings > Dictionaries.
+- Korean dictionaries. Kkul downloads free ones for you from its own selection (File > Download Dictionaries…), or you import your own Yomichan/Yomitan dictionaries in Settings > Dictionaries.
 
 ## Install
 
@@ -62,5 +62,8 @@ Kkul is free software under the [GNU General Public License v3.0](LICENSE). You 
 - **Kiwi**, the Korean morphological analyzer by Minchul Lee and the Kiwi contributors ([github.com/bab2min/Kiwi](https://github.com/bab2min/Kiwi)), under the Apache License 2.0. Kkul links it in, so its [license](Licenses/Kiwi/LICENSE) and [notice](Licenses/Kiwi/NOTICE) ship with every copy. Its model is downloaded from Kiwi's own releases when you turn it on.
 - **Pictures** for cards come from [Pixabay](https://pixabay.com), with your own API key.
 - **Anki** and **AnkiConnect** do the flashcards; Kkul talks to them and bundles neither.
-- **Dictionaries** are the ones you import (for example KRDICT); Kkul ships none.
+- **Dictionaries:** Kkul ships none. The ones it offers to download are built by `tools/build-dictionaries.py` and published as a [release](https://github.com/saisan456/Kkul/releases/tag/dictionaries-2026-12):
+  - **KRDICT**, **KRDICT JP** and **발음** come from 한국어기초사전 (Basic Korean Dictionary) by the National Institute of Korean Language (국립국어원), [krdict.korean.go.kr](https://krdict.korean.go.kr), under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). Kkul changes them into Yomitan's format and keeps the same license.
+  - **Frequency (subtitles)** comes from Hermit Dave's [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018), under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Kkul counts its word forms under their dictionary forms.
+  - Dictionaries you import yourself keep their own terms.
 

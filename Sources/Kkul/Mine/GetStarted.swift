@@ -10,10 +10,14 @@ struct GetStarted: View {
             Text("Get Started")
                 .font(.title2.weight(.semibold))
             Step(number: 1, done: model.library.hasTranslations,
-                 title: "Import your Korean dictionaries",
-                 detail: "KRDICT gives the English translations; CC100 and 발음 add frequency and pronunciation.") {
-                Button("Import from Yomichan Folder") { model.library.importYomichanFolder() }
-                    .help("Import every Yomichan dictionary in Documents > Yomichan > Yomichan Dictionaries > Korean")
+                 title: "Add your Korean dictionaries",
+                 detail: "Download free ones from Kkul's selection, or import Yomichan dictionaries you have.") {
+                HStack(spacing: Space.sm) {
+                    Button("Download…") { model.showDownloads() }
+                        .help("Download free dictionaries from Kkul's selection (⇧⌘D)")
+                    Button("Import…") { model.library.importYomichanFolder() }
+                        .help("Import your Yomichan dictionaries: the folder Documents > Yomichan > Yomichan Dictionaries > Korean, or files you choose")
+                }
             }
             Step(number: 2, done: model.anki.state.isConnected,
                  title: "Open Anki with AnkiConnect",

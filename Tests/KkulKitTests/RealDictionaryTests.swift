@@ -4,10 +4,15 @@ import Testing
 
 /// Runs against the user's real Yomichan dictionaries when they exist
 /// (read only, imported into a temporary store). Skipped elsewhere.
+/// To try other dictionaries (say, a new build from tools/build-dictionaries.py), set
+/// KKUL_TEST_DICTIONARIES to their zips, comma separated, in import order (Japanese first).
 @Suite(.serialized) struct RealDictionaryTests {
     static let folder = URL(fileURLWithPath: NSHomeDirectory())
         .appending(path: "Documents/Yomichan/Yomichan Dictionaries/Korean")
-    static let available = FileManager.default.fileExists(atPath: folder.appending(path: "krdict_v2.zip").path)
+    static let zips: [URL] = ProcessInfo.processInfo.environment["KKUL_TEST_DICTIONARIES"].map {
+        $0.split(separator: ",").map { URL(fileURLWithPath: String($0)) }
+    } ?? ["krdict-kr-jp.zip", "krdict_v2.zip", "Frequency.CC100.Korean.zip", "ipa.zip"].map { folder.appending(path: $0) }
+    static let available = zips.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
 
     nonisolated(unsafe) static var cached: DictionaryStore?
 
@@ -17,9 +22,9 @@ import Testing
         let store = try DictionaryStore(url: url)
         let importer = YomichanImporter(store: store)
         // KRDICT JP first, like the user did: English must still win.
-        for zip in ["krdict-kr-jp.zip", "krdict_v2.zip", "Frequency.CC100.Korean.zip", "ipa.zip"] {
+        for zip in zips {
             let start = Date()
-            let info = try importer.importZip(at: folder.appending(path: zip))
+            let info = try importer.importZip(at: zip)
             print("imported \(info.title): \(info.entryCount) entries in \(String(format: "%.1f", Date().timeIntervalSince(start))) s")
         }
         cached = store
@@ -30,7 +35,8 @@ import Testing
         let dictionaries = try Self.store().dictionaries()
         #expect(dictionaries.map(\.kind) == [.translations, .translations, .frequency, .pronunciation])
         #expect(dictionaries.map(\.language) == ["ja", "en", "", ""])
-        #expect(dictionaries[1].entryCount == 142_789) // 117 entries are not written in Hangul
+        // 117 entries are not written in Hangul. Only the owner's own file has this count.
+        if ProcessInfo.processInfo.environment["KKUL_TEST_DICTIONARIES"] == nil { #expect(dictionaries[1].entryCount == 142_789) }
     }
 
     @Test(.enabled(if: available), arguments: [

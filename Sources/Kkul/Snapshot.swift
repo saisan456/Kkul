@@ -374,6 +374,13 @@ enum Snapshot {
             model.tour.readsJapanese = true
         }, { model in model.showsTour = false }),
         ("tour-dictionaries", .mine, { model in showTour(model, .dictionaries) }, { model in model.showsTour = false }),
+        ("tour-dictionaries-empty", .mine, { model in
+            showTour(model, .dictionaries)
+            model.previewsNoDictionaries = true
+        }, { model in
+            model.previewsNoDictionaries = false
+            model.showsTour = false
+        }),
         ("tour-dictionaries-choose", .mine, { model in
             showTour(model, .dictionaries)
             model.tour.isChoosing = true
@@ -419,6 +426,10 @@ enum Snapshot {
             model.showsTour = false
             model.showsWhatsNew = true
         }, { model in model.showsWhatsNew = false }),
+        ("download-dictionaries", .mine, { model in
+            model.showsTour = false
+            model.showsDownloads = true
+        }, { model in model.showsDownloads = false }),
         ("stats-tip", .stats, { model in model.previewsTips = true }, { model in model.previewsTips = false }),
         // The clock button's popover, and the sheet with every text.
         ("sessions", .mine, { model in model.showsRecentSessions = true }, { model in model.showsRecentSessions = false }),
