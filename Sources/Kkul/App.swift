@@ -186,6 +186,10 @@ struct KkulApp: App {
                 Button("Kkul Tour") { model.startTour() }
                 Button("What's New in Kkul") { model.showsWhatsNew = true }
                     .disabled(menu.showsTour)
+                Divider()
+                Button("Send Feedback…") {
+                    NSWorkspace.shared.open(URL(string: "https://github.com/saisan456/Kkul/issues/new")!)
+                }
             }
         }
 

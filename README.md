@@ -56,6 +56,12 @@ Hover lookup reads the word under the pointer in other apps, which needs Accessi
 2. Select **Kkul** and remove it with the **–** button.
 3. Use hover lookup again and turn Kkul on when it asks.
 
+## Feedback
+
+Kkul is new, and feedback helps a lot: what's confusing, what's missing, which words it gets wrong.
+
+Open an [issue](https://github.com/saisan456/Kkul/issues/new) for bugs, ideas and questions. In Kkul, **Help > Send Feedback…** opens the same page.
+
 ## Build from source
 
 Kkul is a Swift package with no Xcode project. With Xcode 26 installed:
