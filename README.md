@@ -15,7 +15,9 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/15-stats-honeycomb-dark.png"><img src="docs/screenshots/15-stats-honeycomb-light.png" alt="Stats: words in Anki, streaks, grammar known and a honeycomb of your activity" width="49%"></picture>
 </p>
 
-**[Watch a 40-second tour](docs/screenshots/00-kkul-tour.mp4)**: mining a text, the grammar trail, review and stats.
+**A 40-second tour**: mining a text, the grammar trail, review and stats.
+
+https://github.com/user-attachments/assets/e2780d08-c4eb-459d-92ea-fd95e6ceb2fa
 
 ## What you need
 
